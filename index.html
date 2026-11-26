@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Melody Has a Surprise</title>
+<meta name="description" content="A little birthday surprise for Jammy.">
+<meta name="theme-color" content="#ffb3d1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%80%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="fonts/bagel-fat-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<button class="sound" id="sound" type="button" aria-pressed="false" aria-label="Turn music on">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path class="note" d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.6"/><circle cx="16.5" cy="16" r="2.6"/><path class="slash" d="M3 3l18 18"/></svg>
+</button>
+
+<main id="stage">
+
+  <section class="scene scene-intro" id="intro" data-title="Melody has a surprise">
+    <div class="bunting" data-text="HAPPY BIRTHDAY" aria-hidden="true"></div>
+    <div class="sky" aria-hidden="true"></div>
+    <div class="intro-copy">
+      <h1 class="title">
+        <span class="t-melody split">Melody</span>
+        <span class="t-has">Has a</span>
+        <span class="t-surprise split">Surprise</span>
+      </h1>
+      <div class="choices">
+        <button class="pill" id="open" type="button">Open</button>
+        <button class="pill" id="ignore" type="button">Ignore</button>
+      </div>
+      <p class="hint" id="hint" aria-live="polite"></p>
+    </div>
+    <div class="mascot-wrap">
+      <p class="bubble mascot-bubble" id="mascot-bubble" aria-live="polite"></p>
+      <button class="mascot" id="mascot" type="button" aria-label="Melody">
+        <img src="assets/melody-cake.png" alt="Melody holding a slice of birthday cake" width="430" height="615">
+      </button>
+    </div>
+  </section>
+
+  <section class="scene scene-envelope" id="envelope-scene" data-title="A letter for you">
+    <img class="bloom bloom-tl" src="assets/flower-tl.png" alt="" data-depth="14">
+    <img class="bloom bloom-tr" src="assets/flower-tr.png" alt="" data-depth="10">
+    <img class="bloom bloom-bl" src="assets/flower-bl.png" alt="" data-depth="18">
+    <img class="bloom bloom-br" src="assets/flower-br.png" alt="" data-depth="12">
+    <img class="bloom vine-top" src="assets/vine-top.png" alt="" data-depth="8">
+    <img class="bloom vine-bottom" src="assets/vine-bottom.png" alt="" data-depth="8">
+
+    <div class="mail">
+      <div class="mail-glow" aria-hidden="true"></div>
+      <div class="mail-paper"></div>
+      <button class="envelope" id="envelope" type="button" aria-label="Open the envelope">
+        <svg class="env-layer env-back" viewBox="0 0 430 305" aria-hidden="true">
+          <defs>
+            <linearGradient id="gBack" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f030e"/><stop offset="1" stop-color="#6d0612"/></linearGradient>
+            <linearGradient id="gFlapUp" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#7a0b19"/><stop offset="1" stop-color="#a21a2e"/></linearGradient>
+          </defs>
+          <rect width="430" height="305" rx="16" fill="url(#gBack)"/>
+          <g class="flap-back"><path d="M0 0H430L215-168Z" fill="url(#gFlapUp)"/><path d="M26 0H404L215-146Z" fill="#b02a3c" opacity=".35"/></g>
+        </svg>
+        <span class="env-card">
+          <span class="env-card-title">For Jammy</span>
+          <span class="env-card-heart"></span>
+          <span class="env-card-from">from Kai</span>
+        </span>
+        <svg class="env-layer env-front" viewBox="0 0 430 305" aria-hidden="true">
+          <defs>
+            <clipPath id="envClip"><rect width="430" height="305" rx="16"/></clipPath>
+            <linearGradient id="gFlap" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a51b2f"/><stop offset="1" stop-color="#7c0c1b"/></linearGradient>
+            <linearGradient id="gBottom" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#8a1222"/><stop offset="1" stop-color="#730a18"/></linearGradient>
+          </defs>
+          <g clip-path="url(#envClip)">
+            <rect width="430" height="305" fill="#6c0716"/>
+            <path d="M0 0L215 176L0 305Z" fill="#780a19"/>
+            <path d="M430 0L215 176L430 305Z" fill="#700917"/>
+            <path d="M0 305L215 160L430 305Z" fill="url(#gBottom)"/>
+            <path d="M0 305L215 160L430 305" fill="none" stroke="#ff8fa3" stroke-opacity=".16" stroke-width="2"/>
+            <path d="M0 2L215 178L430 2" fill="none" stroke="#000" stroke-opacity=".18" stroke-width="3"/>
+          </g>
+          <g class="flap-front"><path d="M0 0H430L215 176Z" fill="url(#gFlap)"/><path d="M0 0L215 176L430 0" fill="none" stroke="#ff9db0" stroke-opacity=".28" stroke-width="2"/></g>
+        </svg>
+        <span class="env-ring" aria-hidden="true"></span>
+        <img class="env-seal" src="assets/seal.png" alt="" width="86" height="86">
+      </button>
+    </div>
+    <p class="tap-note" id="tap-note">Tap the envelope to open</p>
+  </section>
+
+  <section class="scene scene-letter" id="letter" data-title="Your letter">
+    <div class="letter-grid">
+      <div class="panel" id="panel">
+        <img src="assets/melody-panel.jpg" alt="Melody Jammy, with Melody and a little yellow chick" width="462" height="900">
+      </div>
+      <div class="strip" id="strip">
+        <img src="assets/filmstrip.jpg" alt="Four photos of Jammy with a brown puppy and a Roblox screenshot" width="285" height="900">
+        <button class="hot" style="--t:.9%;--h:21.3%" data-photo="assets/strip-1.jpg" aria-label="Open photo 1"></button>
+        <button class="hot" style="--t:25%;--h:24.4%" data-photo="assets/strip-2.jpg" aria-label="Open photo 2"></button>
+        <button class="hot" style="--t:51.3%;--h:21.5%" data-photo="assets/strip-3.jpg" aria-label="Open photo 3"></button>
+        <button class="hot" style="--t:75.5%;--h:23.9%" data-photo="assets/strip-4.jpg" aria-label="Open photo 4"></button>
+      </div>
+      <div class="note-area">
+        <article class="note" id="note" tabindex="0" aria-label="Birthday letter">
+          <svg class="stamp" viewBox="0 0 120 120" aria-hidden="true">
+            <defs>
+              <path id="stampPath" d="M60 60m-41 0a41 41 0 1 1 82 0a41 41 0 1 1-82 0"/>
+              <linearGradient id="gStamp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff86b8"/><stop offset="1" stop-color="#e83a82"/></linearGradient>
+            </defs>
+            <circle cx="60" cy="60" r="58" fill="url(#gStamp)"/>
+            <circle cx="60" cy="60" r="53" fill="none" stroke="#fff" stroke-opacity=".55" stroke-dasharray="3 4"/>
+            <g class="stamp-ring"><text fill="#fff" font-size="13" letter-spacing="1.6"><textPath href="#stampPath">WITH LOVE • FOR JAMMY • WITH LOVE • FOR JAMMY •</textPath></text></g>
+            <path d="M60 80C42 66 36 58 36 51a13 13 0 0 1 24-6 13 13 0 0 1 24 6c0 7-6 15-24 29z" fill="#fff"/>
+          </svg>
+          <p class="reveal">Happy Birthday, Jammy! May your day be filled with endless laughter, genuine smiles, and unending happiness. Looking back, one thing I can say for sure is how genuinely glad I am that our paths crossed, even if it started in Roblox, out of everyone in the world, I got lucky enough to meet someone as sweet as Melody and as effortlessly goofy as Snoopy. You bring such a comforting, positive energy whenever we hang out. Every single time we play together, it feels like the noise of the world fades away and all my problems just disappear, simply because I feel so safe, relaxed, and genuinely myself around you. Thank you for being such an amazing friend and a bright spot in my days. Wishing you the absolute best year ahead, Jammyy! – Kai</p>
+        </article>
+        <button class="replay" id="replay" type="button">Read it again</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene scene-gallery" id="gallery" data-title="Our adventures">
+    <div class="lights" aria-hidden="true"></div>
+    <div class="wall wall-eight">
+      <button class="frame" style="--i:0;--r:-1.2deg" data-photo="assets/shot-1.jpg"><img src="assets/shot-1.jpg" alt="Two Roblox avatars riding bikes on a wooden pier" width="283" height="213"></button>
+      <button class="frame" style="--i:1;--r:1.4deg" data-photo="assets/shot-2.jpg"><img src="assets/shot-2.jpg" alt="Two avatars on a bench watching a golden sunset" width="283" height="213"></button>
+      <span class="wall-gap" aria-hidden="true"></span>
+      <button class="frame" style="--i:2;--r:-1deg" data-photo="assets/shot-3.jpg"><img src="assets/shot-3.jpg" alt="Two avatars sitting under a starry aurora sky" width="283" height="213"></button>
+      <button class="frame" style="--i:3;--r:1.2deg" data-photo="assets/shot-4.jpg"><img src="assets/shot-4.jpg" alt="Two avatars looking out over sparkling blue water" width="283" height="213"></button>
+      <button class="frame" style="--i:4;--r:1deg" data-photo="assets/shot-5.jpg"><img src="assets/shot-5.jpg" alt="Two avatars on a sunny beach with palm trees" width="283" height="213"></button>
+      <button class="frame" style="--i:5;--r:-1.5deg" data-photo="assets/shot-6.jpg"><img src="assets/shot-6.jpg" alt="Jammy and Kai posing in a dark room" width="283" height="213"></button>
+      <span class="wall-gap" aria-hidden="true"></span>
+      <button class="frame" style="--i:6;--r:1.3deg" data-photo="assets/shot-7.jpg"><img src="assets/shot-7.jpg" alt="Two avatars watching the night sky by the water" width="283" height="213"></button>
+      <button class="frame" style="--i:7;--r:-1deg" data-photo="assets/shot-8.jpg"><img src="assets/shot-8.jpg" alt="Two avatars in a glowing enchanted forest" width="283" height="213"></button>
+    </div>
+    <div class="peek">
+      <p class="bubble" aria-live="polite"></p>
+      <button class="peek-btn" type="button" aria-label="Say hi to the little avatar"><img src="assets/avatar.png" alt="" width="735" height="430"></button>
+    </div>
+  </section>
+
+  <section class="scene scene-gallery" id="moments" data-title="More memories">
+    <div class="lights" aria-hidden="true"></div>
+    <div class="wall wall-two">
+      <button class="frame" style="--i:0;--r:-1deg" data-photo="assets/shot-9.jpg"><img src="assets/shot-9.jpg" alt="Two avatars standing on a wooden bridge in a pine forest" width="569" height="428"></button>
+      <button class="frame" style="--i:1;--r:1.2deg" data-photo="assets/shot-10.jpg"><img src="assets/shot-10.jpg" alt="Two avatars standing in a cozy dining room" width="571" height="430"></button>
+    </div>
+    <div class="peek">
+      <p class="bubble" aria-live="polite"></p>
+      <button class="peek-btn" type="button" aria-label="Say hi to the little avatar"><img src="assets/avatar.png" alt="" width="735" height="430"></button>
+    </div>
+  </section>
+
+  <section class="scene scene-poem" id="poem" data-title="One more thing">
+    <div class="poem-board">
+      <article class="poem-card" id="poem-card">
+        <p class="stanza">May the Lord guide me to find my way on to you and hold you so close that not even the angels can separate the two of us.</p>
+        <span class="ornament" aria-hidden="true"></span>
+        <p class="stanza">May our souls be interwoven and find their way on to us; our souls are to be seen and felt. As I felt your presence beside me.</p>
+        <button class="signature" id="signature" type="button">- Kai</button>
+      </article>
+    </div>
+  </section>
+
+  <section class="scene scene-cake" id="cake" data-title="Make a wish">
+    <div class="bunting" data-text="" aria-hidden="true"></div>
+    <div class="sky" aria-hidden="true"></div>
+    <div class="cake-copy">
+      <h2 class="wish-title" id="wish-title">Make a wish, Jammy</h2>
+      <p class="wish-sub" id="wish-sub">Tap a candle, or blow them all out at once.</p>
+    </div>
+    <div class="cake-stage">
+      <div class="cake" id="cake-body">
+        <div class="candles" id="candles">
+          <button class="candle" style="--x:14%;--h:62px;--c:#8bd3ff" aria-label="Blow out candle 1"><i class="flame"></i></button>
+          <button class="candle" style="--x:32%;--h:78px;--c:#ffd84d" aria-label="Blow out candle 2"><i class="flame"></i></button>
+          <button class="candle" style="--x:50%;--h:92px;--c:#ff7fb4" aria-label="Blow out candle 3"><i class="flame"></i></button>
+          <button class="candle" style="--x:68%;--h:78px;--c:#b9f0c4" aria-label="Blow out candle 4"><i class="flame"></i></button>
+          <button class="candle" style="--x:86%;--h:62px;--c:#d9b3ff" aria-label="Blow out candle 5"><i class="flame"></i></button>
+        </div>
+        <svg class="cake-art" viewBox="0 0 400 300" role="img" aria-label="A two-tier pink birthday cake">
+          <defs>
+            <linearGradient id="tierA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9cc6"/><stop offset="1" stop-color="#f6649f"/></linearGradient>
+            <linearGradient id="tierB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb8d6"/><stop offset="1" stop-color="#ff86b9"/></linearGradient>
+          </defs>
+          <ellipse cx="200" cy="268" rx="190" ry="22" fill="#fff"/>
+          <ellipse cx="200" cy="262" rx="190" ry="22" fill="#ffe3ef"/>
+          <rect x="30" y="170" width="340" height="92" rx="22" fill="url(#tierA)"/>
+          <path d="M30 192c0-14 12-22 24-22h292c12 0 24 8 24 22 0 16-12 22-22 14-8-8-14 6-26 6s-16-14-28-6-14 22-30 12-14-12-26-4-20 12-30 2-18-12-30-4-16 14-30 6-14-10-26-2-24 16-30-2c-2-6-2-10-2-16z" fill="#fff"/>
+          <rect x="92" y="108" width="216" height="66" rx="20" fill="url(#tierB)"/>
+          <path d="M92 128c0-12 10-20 22-20h172c12 0 22 8 22 20 0 14-10 18-18 12-8-6-12 8-24 8s-14-12-24-6-12 14-24 8-14-12-24-6-14 12-24 6-14-10-22-4-14 14-22 4c-4-6-4-10-4-16z" fill="#fff"/>
+          <g fill="#fff" opacity=".9">
+            <path id="hrt" d="M72 228c-6-5-12-9-12-15a7 7 0 0 1 12-4 7 7 0 0 1 12 4c0 6-6 10-12 15z"/>
+            <use href="#hrt" x="82"/><use href="#hrt" x="164"/><use href="#hrt" x="246"/>
+          </g>
+          <circle cx="146" cy="104" r="8" fill="#e8264f"/><circle cx="254" cy="104" r="8" fill="#e8264f"/>
+          <circle cx="143" cy="101" r="2.2" fill="#fff" opacity=".8"/><circle cx="251" cy="101" r="2.2" fill="#fff" opacity=".8"/>
+        </svg>
+      </div>
+      <div class="cake-actions">
+        <button class="pill pill-sm" id="blow" type="button">Blow them out</button>
+        <button class="pill pill-sm pill-ghost" id="relight" type="button" hidden>Light them again</button>
+        <button class="pill pill-sm pill-ghost" id="restart" type="button" hidden>Start over</button>
+      </div>
+      <p class="wish-note" id="wish-note" hidden>Wishing you the absolute best year ahead. - Kai</p>
+    </div>
+    <img class="cheer" id="cheer" src="assets/melody-cake.png" alt="" width="430" height="615">
+  </section>
+
+</main>
+
+<nav class="nav" id="nav" aria-label="Pages" hidden>
+  <button class="pill pill-sm" id="prev" type="button">Back</button>
+  <ol class="dots" id="dots"></ol>
+  <button class="pill pill-sm" id="next" type="button">Next</button>
+</nav>
+
+<dialog class="lightbox" id="lightbox" aria-label="Photo viewer">
+  <button class="lb-close" id="lb-close" type="button" aria-label="Close photo">&times;</button>
+  <button class="lb-step lb-prev" id="lb-prev" type="button" aria-label="Previous photo">&lsaquo;</button>
+  <div class="lb-frame"><img id="lb-img" alt=""></div>
+  <button class="lb-step lb-next" id="lb-next" type="button" aria-label="Next photo">&rsaquo;</button>
+</dialog>
+
+<script src="main.js"></script>
+</body>
+</html>
