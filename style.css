@@ -478,7 +478,7 @@ button {
 .mail-paper {
   position: absolute;
   inset: 0;
-  background: url("assets/paper.jpg") center / cover;
+  background: url("assets/paper.jpg?v=2") center / cover;
   box-shadow: 0 20px 46px rgba(150, 50, 70, 0.26), 0 2px 0 rgba(255, 255, 255, 0.6) inset;
 }
 
@@ -787,6 +787,9 @@ button {
   line-height: 1.5;
   text-wrap: pretty;
   hyphens: manual;
+  color: #7a0610;
+  font-family: var(--serif);
+  font-style: italic;
 }
 .reveal .w {
   opacity: 0.02;
@@ -1015,6 +1018,9 @@ button {
   margin: 0 0 1em;
   font-size: clamp(1.05rem, 2.1vw, 1.65rem);
   line-height: 1.5;
+  color: #7a0610;
+  font-family: var(--serif);
+  font-style: italic;
 }
 .stanza .w {
   opacity: 0;
@@ -1028,7 +1034,9 @@ button {
   transform: none;
 }
 .signature {
+  color: #7a0610;
   font-family: var(--serif);
+  font-style: italic;
   font-size: clamp(1.05rem, 2.1vw, 1.65rem);
   opacity: 0;
   transition: opacity 0.8s, transform 0.4s var(--ease-pop);
